@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reto Django</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <h1>¿Par o Impar?</h1>
+    <input type="number" id="numero" placeholder="Escribe un número">
+    <button onclick="enviarDato()">Verificar</button>
+    <h2 id="resultado"></h2>
+
+    <script>
+        function enviarDato() {
+            const num = document.getElementById('numero').value;
+            const formData = new FormData();
+            formData.append('numero', num);
+            formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+
+            fetch('/verificar/', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('resultado').innerText = "El número es: " + data.resultado;
+            });
+        }
+    </script>
+</body>
+</html>
